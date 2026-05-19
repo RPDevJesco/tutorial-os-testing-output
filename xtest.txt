@@ -1,0 +1,750 @@
+PS E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system> cargo xtest  
+   Compiling tos-raster v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-raster)
+   Compiling tos-fb v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-fb)                                                                                                                                                                                               
+   Compiling tos-window v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-window)
+   Compiling tos-font v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-font)                                                                                                                                                                                           
+   Compiling tos-ui v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-ui)                                                                                                                                                                                               
+   Compiling tos-window-manager v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-window-manager)                                                                                                                                                                       
+   Compiling tos-test v0.1.0 (E:\Software Dev\My CodeBases\CPP\tutorial-os-definitive-edition\system\crates\tos-test)                                                                                                                                                                                           
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.67s                                                                                                                                                                                                                                        
+     Running unittests src\lib.rs (target\x86_64-pc-windows-msvc\debug\deps\tos_test-c000d35e9ddbe803.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\core_flags.rs (target\x86_64-pc-windows-msvc\debug\deps\core_flags-a1206912baa13c68.exe)
+
+running 29 tests
+test bit_and_assign_masks_in_place ... ok
+test bit_and_masks_to_intersection ... ok
+test bit_and_disjoint_is_empty ... ok
+test bit_and_with_empty_is_empty ... ok
+test bit_xor_with_empty_is_identity ... ok
+test bit_or_combines_bits ... ok
+test contains_self_is_true ... ok
+test bit_or_with_empty_is_identity ... ok
+test empty_has_zero_bits ... ok
+test bit_xor_toggles_bits ... ok
+test bit_or_assign_accumulates ... ok
+test bits_returns_inner_repr ... ok
+test build_query_mutate_round_trip ... ok
+test test_flags_has_same_size_as_repr ... ok
+test disjoint_flags_do_not_intersect ... ok
+test empty_does_not_contain_nonempty ... ok
+test empty_intersects_nothing ... ok
+test from_bits_truncate_keeps_unknown_bits ... ok
+test from_bits_truncate_preserves_value ... ok
+test bit_or_with_self_is_identity ... ok
+test intersects_with_self_is_true_for_nonempty ... ok
+test not_of_all_known_flags_clears_them ... ok
+test overlapping_flags_intersect ... ok
+test bit_xor_with_self_is_empty ... ok
+test partial_overlap_does_not_count_as_contains ... ok
+test superset_contains_subset ... ok
+test contains_empty_is_always_true ... ok
+test disjoint_sets_do_not_contain_each_other ... ok
+test not_flips_every_bit ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\core_handle.rs (target\x86_64-pc-windows-msvc\debug\deps\core_handle-f9245cc161387454.exe)
+
+running 17 tests
+test clone_returns_equal_handle ... ok
+test copy_does_not_consume_source ... ok
+test different_handles_can_coexist_in_set ... ok
+test different_handles_compare_not_equal ... ok
+test from_sys_handle_preserves_value ... ok
+test equal_handles_hash_to_the_same_slot ... ok
+test invalid_round_trips_as_invalid_sys ... ok
+test invalid_is_zero ... ok
+test sys_handle_round_trip ... ok
+test into_sys_handle_preserves_value ... ok
+test invalid_is_invalid ... ok
+test from_raw_preserves_inner ... ok
+test equal_handles_compare_equal ... ok
+test non_zero_handles_are_not_invalid ... ok
+test handle_has_same_size_as_sys_handle ... ok
+test handle_has_same_size_as_u64 ... ok
+test from_raw_then_raw_round_trips ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\core_kerror.rs (target\x86_64-pc-windows-msvc\debug\deps\core_kerror-3a7d3efca169aaf2.exe)
+
+running 23 tests
+test already_init_status_maps ... ok
+test busy_status_maps ... ok
+test distinct_variants_are_not_equal ... ok
+test every_error_status_round_trips_to_distinct_kerror ... ok
+test handle_exhausted_status_maps ... ok
+test not_supported_status_maps ... ok
+test ok_status_maps_to_invalid_by_documented_convention ... ok
+test handle_type_status_maps ... ok
+test status_to_result_error_yields_matching_kerror ... ok
+test status_to_result_ok_yields_ok_unit ... ok
+test invalid_status_maps_to_invalid_kerror ... ok
+test underflow_status_maps ... ok
+test not_found_status_maps ... ok
+test equal_variants_are_equal ... ok
+test range_status_maps ... ok
+test hardware_status_maps ... ok
+test handle_stale_status_maps ... ok
+test timeout_status_maps ... ok
+test kresult_aliases_result_with_kerror ... ok
+test no_mem_status_maps ... ok
+test overflow_status_maps ... ok
+test status_to_result_works_with_question_mark ... ok
+test not_init_status_maps ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\math_mat.rs (target\x86_64-pc-windows-msvc\debug\deps\math_mat-5c3ca2a3477d1727.exe)
+
+running 33 tests
+test mat3_diagonal_determinant_is_product ... ok
+test mat3_from_cols_preserves_columns ... ok
+test mat3_from_rows_transposes_input ... ok
+test mat3_diagonal_scales_components ... ok
+test mat3_identity_has_unit_diagonal ... ok
+test mat3_from_diagonal_yields_diagonal_matrix ... ok
+test mat3_identity_has_zero_off_diagonal ... ok
+test mat3_identity_determinant_is_one ... ok
+test mat3_transpose_is_involution ... ok
+test mat3_identity_times_arbitrary_is_arbitrary ... ok
+test mat3_zero_is_all_zero ... ok
+test mat3_identity_times_identity_is_identity ... ok
+test mat4_from_translation_yields_expected_layout ... ok
+test mat4_identity_diagonal_is_one ... ok
+test mat4_identity_times_vec_is_vec ... ok
+test mat3_inverse_of_identity_is_identity ... ok
+test mat3_inverse_of_singular_returns_identity ... ok
+test mat4_translation_moves_point ... ok
+test mat3_zero_determinant_is_zero ... ok
+test mat3_zero_times_vec_is_zero ... ok
+test mat3_identity_times_vec_is_vec ... ok
+test mat4_identity_determinant_is_one ... ok
+test mat4_identity_times_identity_is_identity ... ok
+test mat4_inverse_of_identity_is_identity ... ok
+test mat4_inverse_of_singular_returns_identity ... ok
+test mat4_translation_leaves_direction_unchanged ... ok
+test mat4_zero_is_all_zero ... ok
+test mat4_zero_determinant_is_zero ... ok
+test mat4_diagonal_scales_components ... ok
+test mat3_inverse_of_diagonal_inverts_each_entry ... ok
+test mat3_identity_is_its_own_transpose ... ok
+test mat3_transpose_swaps_off_diagonal ... ok
+test mat4_transpose_is_involution ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\math_sqrt.rs (target\x86_64-pc-windows-msvc\debug\deps\math_sqrt-1e5dd1952dde357c.exe)
+
+running 17 tests
+test isqrt_of_just_below_perfect_square_drops_to_previous ... ok
+test isqrt_of_negative_is_zero ... ok
+test isqrt_of_non_perfect_squares_floors ... ok
+test isqrt_round_trip_inequality ... ok
+test sqrt_of_four_is_two ... ok
+test sqrt_of_negative_is_zero ... ok
+test isqrt_of_zero_is_zero ... ok
+test isqrt_of_one_is_one ... ok
+test sqrt_round_trip_perfect_squares ... ok
+test sqrt_squared_recovers_input_within_ulp ... ok
+test isqrt_of_perfect_squares_is_exact ... ok
+test sqrt_of_hundred_is_ten ... ok
+test sqrt_of_twenty_five_is_five ... ok
+test sqrt_of_two_is_root_two ... ok
+test sqrt_of_zero_is_zero ... ok
+test sqrt_is_monotonically_nondecreasing ... ok
+test sqrt_of_one_is_one ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\math_trig.rs (target\x86_64-pc-windows-msvc\debug\deps\math_trig-50f0dfdbe2a910b8.exe)
+
+running 33 tests
+test atan2_first_quadrant_is_pi_over_4 ... ok
+test atan2_fourth_quadrant_is_negative_pi_over_4 ... ok
+test atan2_of_origin_is_zero ... ok
+test atan2_on_negative_x_axis_is_pi ... ok
+test atan2_third_quadrant_is_negative_three_pi_over_4 ... ok
+test atan2_on_positive_x_axis_is_zero ... ok
+test cos_at_two_pi_is_one ... ok
+test cos_is_even ... ok
+test atan2_on_positive_y_axis_is_pi_over_2 ... ok
+test pythagorean_identity_holds_at_canonical_angles ... ok
+test atan2_on_negative_y_axis_is_negative_pi_over_2 ... ok
+test cos_at_pi_is_negative_one ... ok
+test sin_at_pi_over_2_is_one ... ok
+test cos_at_pi_over_2_is_zero ... ok
+test cos_at_three_pi_over_2_is_zero ... ok
+test sin_is_odd ... ok
+test sincos_matches_separate_calls ... ok
+test tan_at_pi_is_zero ... ok
+test pi_over_2_is_half_pi ... ok
+test atan2_second_quadrant_is_three_pi_over_4 ... ok
+test sin_and_cos_at_pi_over_4_are_equal ... ok
+test sin_at_pi_is_zero ... ok
+test sin_at_three_pi_over_2_is_negative_one ... ok
+test sin_at_two_pi_is_zero ... ok
+test sin_at_zero_is_zero ... ok
+test sin_is_periodic_in_two_pi ... ok
+test cos_at_zero_is_one ... ok
+test tan_at_asymptote_returns_zero ... ok
+test pi_is_near_3_14159 ... ok
+test pi_over_4_is_quarter_pi ... ok
+test tan_at_pi_over_4_is_one ... ok
+test tan_at_zero_is_zero ... ok
+test tau_is_two_pi ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\math_vec.rs (target\x86_64-pc-windows-msvc\debug\deps\math_vec-5569a0fca29edd0c.exe)
+
+running 42 tests
+test vec2_add_componentwise ... ok
+test vec2_cross_is_anticommutative ... ok
+test vec2_distance_sq_3_4_5 ... ok
+test vec2_cross_x_y_is_one ... ok
+test vec2_axes_are_unit ... ok
+test vec2_from_ints_round_trips ... ok
+test vec2_lerp_endpoints ... ok
+test vec2_min_and_max ... ok
+test vec2_dot_of_orthogonal_is_zero ... ok
+test vec2_dot_with_self_is_length_sq ... ok
+test vec2_div_componentwise_zero_yields_zero ... ok
+test vec2_length_on_3_4_5_triangle ... ok
+test vec2_length_sq_on_3_4_5_triangle ... ok
+test vec2_div_scalar_scales_both_components ... ok
+test vec2_lerp_midpoint ... ok
+test vec3_axes_are_orthonormal ... ok
+test vec3_cross_is_anticommutative ... ok
+test vec3_cross_x_y_is_z ... ok
+test vec3_cross_z_x_is_y ... ok
+test vec2_mul_scalar_scales_both_components ... ok
+test vec2_neg_negates_components ... ok
+test vec2_normalize_of_axis_is_axis ... ok
+test vec2_normalize_of_zero_yields_zero ... ok
+test vec2_one_is_unit_components ... ok
+test vec2_sub_componentwise ... ok
+test vec2_dot_is_commutative ... ok
+test vec2_mul_componentwise ... ok
+test vec3_cross_y_z_is_x ... ok
+test vec3_from_vec2_promotes_with_z ... ok
+test vec3_length_sq_of_unit_axes_is_one ... ok
+test vec2_splat_fills_both_components ... ok
+test vec2_zero_is_zero_components ... ok
+test vec3_xy_drops_z ... ok
+test vec3_cross_with_self_is_zero ... ok
+test vec4_axes_have_one_in_position ... ok
+test vec4_dot_with_self_is_length_sq ... ok
+test vec4_from_vec3_promotes_with_w ... ok
+test vec4_project_with_half_w_doubles_xyz ... ok
+test vec4_project_with_unit_w_is_xyz ... ok
+test vec4_project_zero_w_yields_zero ... ok
+test vec4_xy_drops_zw ... ok
+test vec4_xyz_drops_w ... ok
+
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\math_vector_space.rs (target\x86_64-pc-windows-msvc\debug\deps\math_vector_space-c6bb3b702b3cee91.exe)
+
+running 19 tests
+test generic_lerp_works_for_q16 ... ok
+test generic_lerp_works_for_vec2 ... ok
+test generic_lerp_works_for_vec3 ... ok
+test generic_lerp_works_for_vec4 ... ok
+test q16_add_is_commutative ... ok
+test q16_length_sq_of_zero_is_zero ... ok
+test q16_zero_is_additive_identity ... ok
+test q16_lerp_midpoint ... ok
+test q16_scale_by_one_is_identity ... ok
+test vec2_zero_is_additive_identity ... ok
+test q16_scale_by_zero_yields_zero ... ok
+test q16_sub_is_inverse_of_add ... ok
+test q16_length_sq_squares_value ... ok
+test vec2_lerp_midpoint ... ok
+test vec2_scale_distributes_over_components ... ok
+test vec3_scale_by_one_is_identity ... ok
+test vec3_sub_yields_difference ... ok
+test vec2_length_sq_is_3_4_5_triangle ... ok
+test vec4_add_then_sub_round_trips ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\physics2d_animator.rs (target\x86_64-pc-windows-msvc\debug\deps\physics2d_animator-b4beab2d3e70ac1c.exe)
+
+running 8 tests
+test decay_q16_through_animator_trait ... ok
+test decay_set_target_is_noop ... ok
+test decay_vec2_through_animator_trait ... ok
+test spring_q16_through_animator_trait ... ok
+test set_target_through_trait ... ok
+test dyn_animator_dispatch ... ok
+test mixed_animator_dispatch ... ok
+test spring_vec2_through_animator_trait ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\physics2d_decay.rs (target\x86_64-pc-windows-msvc\debug\deps\physics2d_decay-23f5e4c60262b2de.exe)
+
+running 14 tests
+test decay_eventually_settles ... ok
+test position_advances_with_velocity ... ok
+test nonzero_velocity_is_unsettled ... ok
+test huge_delta_is_clamped ... ok
+test projected_target_is_stable ... ok
+test projected_target_matches_analytical ... ok
+test set_time_constant_changes_projected_target ... ok
+test set_velocity_wakes_settled_decay ... ok
+test snap_to_resets_state ... ok
+test vec2_decay_advances ... ok
+test vec2_projected_target_matches_analytical ... ok
+test velocity_decays_monotonically ... ok
+test zero_time_constant_does_not_panic ... ok
+test zero_velocity_starts_settled ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\physics2d_spring.rs (target\x86_64-pc-windows-msvc\debug\deps\physics2d_spring-9b58e90979b9d851.exe)
+
+running 14 tests
+test critical_overshoots_less_than_underdamped ... ok
+test huge_delta_is_clamped ... ok
+test set_velocity_takes_effect ... ok
+test retargeting_preserves_velocity ... ok
+test spring_moves_toward_target ... ok
+test new_spring_is_at_rest ... ok
+test settled_spring_update_is_noop ... ok
+test snap_to_resets_state ... ok
+test set_response_preserves_state ... ok
+test spring_settles_at_target ... ok
+test underdamped_spring_overshoots ... ok
+test vec2_spring_moves_toward_target ... ok
+test zero_response_does_not_panic ... ok
+test vec2_spring_settles_at_target ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\raster_blend.rs (target\x86_64-pc-windows-msvc\debug\deps\raster_blend-7290ba5b59b8b13d.exe)
+
+running 22 tests
+test add_saturates_at_255 ... ok
+test add_with_zero_source_leaves_dst ... ok
+test multiply_by_half_halves_channels ... ok
+test dst_invert_flips_every_channel ... ok
+test and_with_white_preserves_dst ... ok
+test output_alpha_is_full_for_opaque_destinations ... ok
+test over_partial_alpha_blends_toward_source ... ok
+test add_within_range_sums_channels ... ok
+test dst_invert_is_involution ... ok
+test over_zero_alpha_source_leaves_dst_rgb ... ok
+test replace_full_coverage_writes_src ... ok
+test or_with_black_preserves_dst ... ok
+test xor_is_involution_at_full_coverage_opaque ... ok
+test or_with_white_yields_white ... ok
+test blend_over_matches_blend_with_over_mode ... ok
+test over_full_coverage_opaque_source_writes_src_rgb ... ok
+test coverage_zero_returns_destination ... ok
+test multiply_by_black_yields_black ... ok
+test and_with_black_yields_black ... ok
+test multiply_by_white_preserves_dst ... ok
+test xor_full_coverage_xors_channels ... ok
+test xor_with_zero_is_identity_on_dst ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\raster_color_vector_space.rs (target\x86_64-pc-windows-msvc\debug\deps\raster_color_vector_space-7cddab96e7a89160.exe)
+
+running 22 tests
+test add_is_commutative ... ok
+test add_saturates_at_255 ... ok
+test add_zero_is_identity ... ok
+test length_sq_is_nonnegative ... ok
+test color_works_as_vector_space ... ok
+test lerp_at_one_yields_to ... ok
+test mul_by_two_saturates ... ok
+test lerp_midpoint_between_colors ... ok
+test q16_length_sq_does_not_wrap_for_500 ... ok
+test q16_length_sq_saturates_at_q16_max ... ok
+test mul_by_half_halves_channels ... ok
+test zero_length_sq_is_zero ... ok
+test mul_by_one_is_identity ... ok
+test lerp_at_zero_yields_from ... ok
+test mul_by_zero_is_zero ... ok
+test q16_length_sq_does_not_wrap_for_1000 ... ok
+test lerp_alpha_channel_interpolates ... ok
+test q16_length_sq_negative_input_is_nonnegative ... ok
+test sub_clamps_at_zero ... ok
+test sub_self_is_zero ... ok
+test white_length_sq_is_four ... ok
+test mul_by_negative_clamps_to_zero ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\raster_format.rs (target\x86_64-pc-windows-msvc\debug\deps\raster_format-e8bbe4d64d98a8e2.exe)
+
+running 17 tests
+test argb1555_has_alpha ... ok
+test argb1555_is_2_bytes ... ok
+test argb1555_is_not_32bpp ... ok
+test argb8888_has_alpha ... ok
+test rgb565_is_not_32bpp ... ok
+test rgb888_is_3_bytes ... ok
+test argb8888_is_32bpp ... ok
+test xrgb8888_is_32bpp ... ok
+test coverage_census_every_format_truth_table ... ok
+test rgb565_does_not_have_alpha ... ok
+test rgb565_is_2_bytes ... ok
+test rgb888_does_not_have_alpha ... ok
+test xrgb8888_does_not_have_alpha ... ok
+test rgb888_is_not_32bpp ... ok
+test xrgb8888_is_4_bytes ... ok
+test argb8888_is_4_bytes ... ok
+test bits_per_pixel_is_bytes_times_eight ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\raster_geometry.rs (target\x86_64-pc-windows-msvc\debug\deps\raster_geometry-7dc2db88dfe514e2.exe)
+
+running 31 tests
+test point_translate_offsets_both_axes ... ok
+test point_translate_zero_is_identity ... ok
+test point_zero_is_origin ... ok
+test rect_area_is_product_of_dimensions ... ok
+test rect_contains_top_left_corner ... ok
+test rect_edges_match_input ... ok
+test rect_empty_area_is_zero ... ok
+test rect_does_not_contain_bottom_right_corner ... ok
+test rect_from_corners_normalizes_order ... ok
+test rect_contains_interior_point ... ok
+test rect_disjoint_does_not_intersect ... ok
+test rect_does_not_contain_outside_points ... ok
+test rect_intersect_contained_yields_inner ... ok
+test rect_empty_contains_nothing ... ok
+test rect_intersect_disjoint_yields_none ... ok
+test rect_new_stores_components ... ok
+test rect_intersect_overlapping_yields_overlap ... ok
+test rect_translate_offsets_origin_only ... ok
+test rect_translate_zero_is_identity ... ok
+test rect_empty_intersects_nothing ... ok
+test rect_with_positive_dimensions_is_not_empty ... ok
+test rect_touching_does_not_intersect ... ok
+test rect_translate_then_inverse_round_trips ... ok
+test rect_intersect_self_yields_self ... ok
+test rect_with_negative_height_is_empty ... ok
+test rect_with_negative_width_is_empty ... ok
+test rect_self_intersects_unless_empty ... ok
+test rect_with_zero_height_is_empty ... ok
+test rect_with_zero_width_is_empty ... ok
+test rect_overlapping_intersects ... ok
+test rect_zero_is_all_zero ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\raster_hsl.rs (target\x86_64-pc-windows-msvc\debug\deps\raster_hsl-e27d210dc0f7ac24.exe)
+
+running 22 tests
+test black_round_trips ... ok
+test desaturate_to_gray ... ok
+test pure_blue_has_two_thirds_hue ... ok
+test pure_green_has_one_third_hue ... ok
+test pure_red_has_zero_hue ... ok
+test saturation_clamps_at_zero ... ok
+test round_trip_dark_color ... ok
+test shift_hue_wraps_negative ... ok
+test shift_lightness_increases_brightness ... ok
+test shift_lightness_preserves_hue ... ok
+test round_trip_pure_blue ... ok
+test round_trip_preserves_alpha ... ok
+test round_trip_pure_red ... ok
+test saturation_clamps_at_one ... ok
+test mid_gray_is_unsaturated ... ok
+test shift_hue_wraps_at_one ... ok
+test round_trip_light_color ... ok
+test shift_lightness_clamps_at_one ... ok
+test round_trip_mid_color ... ok
+test white_round_trips ... ok
+test round_trip_pure_green ... ok
+test shift_lightness_clamps_at_zero ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\raster_region.rs (target\x86_64-pc-windows-msvc\debug\deps\raster_region-e263d569d5a977f4.exe)
+
+running 25 tests
+test clear_empties_the_region ... ok
+test empty_region_has_no_bounds ... ok
+test disjoint_rects_contain_both_areas ... ok
+test empty_region_contains_no_point ... ok
+test default_is_empty ... ok
+test region_does_not_intersect_disjoint_rect ... ok
+test region_from_empty_rect_is_empty ... ok
+test iter_rects_on_empty_yields_nothing ... ok
+test iter_rects_yields_canonical_count ... ok
+test single_rect_region_contains_interior ... ok
+test union_covers_all_input_pixels ... ok
+test multi_rect_bounds_cover_all_rects ... ok
+test union_with_empty_rect_is_noop ... ok
+test region_does_not_intersect_empty_rect ... ok
+test empty_region_is_empty ... ok
+test region_from_rects_filters_empty_inputs ... ok
+test region_from_single_rect_has_one_rect ... ok
+test region_intersects_overlapping_rect ... ok
+test single_rect_region_bounds_match_input ... ok
+test translate_shifts_all_rects_uniformly ... ok
+test translate_zero_is_identity ... ok
+test union_of_two_disjoint_rects_keeps_them_separate ... ok
+test union_rect_on_empty_region_adds_the_rect ... ok
+test empty_region_intersects_nothing ... ok
+test union_with_self_is_noop_canonical ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ui_anim_easing.rs (target\x86_64-pc-windows-msvc\debug\deps\ui_anim_easing-3b84147fedcd21c8.exe)
+
+running 11 tests
+test in_endpoints ... ok
+test inout_endpoints ... ok
+test in_is_slow_at_start ... ok
+test linear_is_identity ... ok
+test out_is_fast_at_start ... ok
+test linear_endpoints ... ok
+test inout_is_symmetric ... ok
+test out_endpoints ... ok
+test overshoot_endpoints ... ok
+test overshoot_exceeds_one ... ok
+test inout_midpoint_is_one_half ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ui_anim_transition.rs (target\x86_64-pc-windows-msvc\debug\deps\ui_anim_transition-4b08a4ec4674d7c4.exe)
+
+running 10 tests
+test fade_alpha_sums_to_full_during_transition ... ok
+test fade_at_end ... ok
+test fade_at_start ... ok
+test none_is_instantly_done ... ok
+test slide_left_ends_with_new_at_origin ... ok
+test slide_left_starts_with_new_offscreen_right ... ok
+test push_left_moves_both_screens ... ok
+test slide_up_uses_height_not_width ... ok
+test spring_transition_advances ... ok
+test spring_transition_settles ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ui_anim_tween.rs (target\x86_64-pc-windows-msvc\debug\deps\ui_anim_tween-d2c7fcd63716e6e8.exe)
+
+running 12 tests
+test idle_tween_does_not_advance ... ok
+test new_tween_is_idle ... ok
+test linear_tween_progresses_at_half_duration ... ok
+test reverse_swaps_endpoints ... ok
+test tween_reaches_to_after_full_duration ... ok
+test zero_duration_is_clamped ... ok
+test snap_to_end_jumps_to_done ... ok
+test tween_set_target_is_noop ... ok
+test tween_velocity_is_zero ... ok
+test started_tween_advances ... ok
+test reset_returns_to_idle_at_from ... ok
+test set_duration_makes_running_tween_done_if_past ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\ui_theme_data.rs (target\x86_64-pc-windows-msvc\debug\deps\ui_theme_data-9ddc6ef5f0228e4c.exe)
+
+running 31 tests
+test accent_dim_is_less_saturated_than_accent ... ok
+test accent_dim_is_less_saturated_than_accent_saturation_components ... ok
+test accent_slot_is_seed_accent ... ok
+test accent_slots_are_accent_category ... ok
+test all_predefined_seeds_have_unit_scales ... ok
+test dark_blue_is_dark_mode ... ok
+test all_response_times_are_nonzero ... ok
+test bg_elevated_is_white_in_light_mode ... ok
+test dark_amber_is_dark_mode ... ok
+test default_seed_is_dark_blue ... ok
+test derive_does_not_panic_for_any_slot ... ok
+test elevation_order_in_dark_mode ... ok
+test high_contrast_dark_is_dark_and_high_contrast ... ok
+test light_blue_is_light_mode ... ok
+test high_contrast_light_is_light_and_high_contrast ... ok
+test dark_mode_bg_is_dark ... ok
+test high_contrast_text_is_pure_black_in_light_mode ... ok
+test slot_index_roundtrip ... ok
+test light_mode_bg_is_light ... ok
+test high_contrast_text_is_pure_white_in_dark_mode ... ok
+test slot_count_matches_index_range ... ok
+test structural_slots_are_structural_category ... ok
+test normal_contrast_dark_text_is_not_pure_white ... ok
+test surface_and_structural_are_slowest ... ok
+test slot_indices_are_unique ... ok
+test text_is_fastest_category ... ok
+test text_on_light_accent_is_black ... ok
+test status_slots_are_status_category ... ok
+test text_on_dark_accent_is_white ... ok
+test surface_slots_are_surface_category ... ok
+test text_slots_are_text_category ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\unsafe_boundary_deque.rs (target\x86_64-pc-windows-msvc\debug\deps\unsafe_boundary_deque-71056da88e94f54d.exe)
+
+running 11 tests
+test fill_then_push_reports_full ... ok
+test is_empty_reflects_state ... ok
+test push_then_pop_recovers_value ... ok
+test single_element_thief_wins_steal_then_pop_empty ... ok
+test pop_bottom_on_empty_returns_none ... ok
+test single_element_owner_wins_pop_then_steal_empty ... ok
+test owner_sees_lifo_order ... ok
+test steal_after_pop_bottom_sees_remaining_values ... ok
+test steal_top_on_empty_returns_empty ... ok
+test thief_sees_fifo_order ... ok
+test owner_pop_and_thief_steal_drain_independently ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\unsafe_boundary_mpmc.rs (target\x86_64-pc-windows-msvc\debug\deps\unsafe_boundary_mpmc-4e5f74ca1e821bd3.exe)
+
+running 8 tests
+test fill_then_push_reports_full ... ok
+test many_cycles_preserve_invariants ... ok
+test is_empty_reflects_state ... ok
+test pop_then_push_after_full_succeeds ... ok
+test pop_on_empty_returns_empty ... ok
+test push_then_pop_recovers_value ... ok
+test order_is_fifo ... ok
+test wraparound_preserves_fifo_order ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\unsafe_boundary_q16.rs (target\x86_64-pc-windows-msvc\debug\deps\unsafe_boundary_q16-2d7c8a3164b979e7.exe)
+
+running 55 tests
+test abs_of_i32_min_is_i32_min ... ok
+test abs_of_negative_negates ... ok
+test abs_of_positive_is_self ... ok
+test add_operator ... ok
+test add_assign_mutates ... ok
+test cmp_returns_expected_ordering ... ok
+test div_int_by_zero_yields_zero ... ok
+test ceil_rounds_toward_positive_infinity ... ok
+test clamp_above_range_yields_high ... ok
+test div_operator_matches_inherent ... ok
+test div_by_one_is_identity ... ok
+test div_by_zero_yields_zero ... ok
+test epsilon_is_one_ulp ... ok
+test floor_rounds_toward_negative_infinity ... ok
+test div_integer_values_exact ... ok
+test clamp_below_range_yields_low ... ok
+test clamp_inside_range_is_identity ... ok
+test from_ratio_one_half ... ok
+test div_operator_by_zero_yields_zero ... ok
+test abs_of_zero_is_zero ... ok
+test div_round_trip_loses_at_most_one_ulp ... ok
+test add_wraps_at_max ... ok
+test div_int_scales_value ... ok
+test fract_bits_is_sixteen ... ok
+test from_int_in_range_yields_shifted_value ... ok
+test from_int_negative_in_range ... ok
+test from_int_saturates_at_negative_min ... ok
+test from_int_saturates_at_positive_max ... ok
+test from_ratio_yields_q16_value ... ok
+test from_ratio_zero_denom_yields_zero ... ok
+test half_is_half_of_one ... ok
+test lerp_at_zero_returns_self ... ok
+test lerp_at_half_is_midpoint ... ok
+test lerp_at_one_returns_other ... ok
+test lerp_extrapolates_below_zero ... ok
+test lerp_extrapolates_beyond_one ... ok
+test max_picks_larger ... ok
+test min_max_with_negatives ... ok
+test min_picks_smaller ... ok
+test mul_by_one_is_identity ... ok
+test mul_half_halves_value ... ok
+test mul_int_by_zero_yields_zero ... ok
+test mul_int_scales_value ... ok
+test mul_integer_values_exact ... ok
+test mul_operator_matches_inherent ... ok
+test mul_zero_is_zero ... ok
+test neg_operator ... ok
+test neg_wraps_at_i32_min ... ok
+test one_is_q16_unit ... ok
+test ord_compares_by_raw ... ok
+test sub_assign_mutates ... ok
+test sub_operator ... ok
+test to_int_round_rounds_half_away_from_zero ... ok
+test to_int_trunc_drops_fraction ... ok
+test zero_is_zero ... ok
+
+test result: ok. 55 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\unsafe_boundary_slice.rs (target\x86_64-pc-windows-msvc\debug\deps\unsafe_boundary_slice-3753eb11b5aefa27.exe)
+
+running 20 tests
+test as_typed_empty_aligned_input_yields_empty_slice ... ok
+test as_typed_mut_rejects_misaligned ... ok
+test as_typed_q16_aligned_round_trip ... ok
+test as_typed_mut_rejects_partial_length ... ok
+test as_typed_mut_u32_writes_visible_to_caller ... ok
+test as_u64_matches_generic ... ok
+test as_typed_u16_rejects_misaligned_input ... ok
+test as_typed_u16_rejects_odd_length ... ok
+test as_typed_u32_aligned_round_trip ... ok
+test as_typed_u32_rejects_partial_length ... ok
+test as_typed_u64_rejects_misaligned_input ... ok
+test as_typed_u64_rejects_partial_length ... ok
+test as_typed_u8_passthrough ... ok
+test as_u16_matches_generic ... ok
+test as_u32_matches_generic ... ok
+test as_u32_mut_writes_round_trip ... ok
+test as_typed_empty_u8_input_alignment_is_not_special_cased ... ok
+test as_u64_mut_writes_round_trip ... ok
+test as_typed_u32_rejects_misaligned_input ... ok
+test as_u16_mut_writes_round_trip ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\unsafe_boundary_task_slot.rs (target\x86_64-pc-windows-msvc\debug\deps\unsafe_boundary_task_slot-4d37616a75cc0196.exe)
+
+running 14 tests
+test default_starts_empty ... ok
+test drop_in_empty_does_not_run_value_destructor ... ok
+test drop_in_ready_runs_value_destructor ... ok
+test set_transitions_to_ready ... ok
+test set_after_take_returns_already_set ... ok
+test drop_in_taken_does_not_double_drop ... ok
+test non_trivial_value_round_trips ... ok
+test set_twice_returns_already_set ... ok
+test state_values_compare ... ok
+test try_take_after_take_returns_none ... ok
+test new_slot_is_empty ... ok
+test try_take_on_ready_returns_value_and_advances ... ok
+test zero_sized_value_round_trips ... ok
+test try_take_on_empty_returns_none ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\window_rect.rs (target\x86_64-pc-windows-msvc\debug\deps\window_rect-2ca8079cd97a33c7.exe)
+
+running 8 tests
+test insert_into_empty_middle_band ... ok
+test move_to_back_clamped_to_band ... ok
+test move_to_front_clamped_to_band ... ok
+test move_to_front_single_window_band_noop ... ok
+test multiple_in_band_preserve_insertion_order ... ok
+test push_orders_by_band_not_insertion ... ok
+test wallpaper_replaceable_after_removal ... ok
+test second_wallpaper_panics - should panic ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tos_test
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
