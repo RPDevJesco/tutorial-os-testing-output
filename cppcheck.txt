@@ -1,0 +1,29 @@
+core/memory/allocator.c:395:20: style: Variable 'region' can be declared as pointer to const [constVariablePointer]
+    heap_region_t *region = region_containing(alloc, (uintptr_t)rem);
+                   ^
+core/memory/allocator.c:409:20: style: Variable 'region' can be declared as pointer to const [constVariablePointer]
+    heap_region_t *region = region_containing(alloc, (uintptr_t)block);
+                   ^
+core/memory/allocator.c:644:20: style: Variable 'region' can be declared as pointer to const [constVariablePointer]
+    heap_region_t *region = region_containing(alloc, (uintptr_t)block);
+                   ^
+core/memory/allocator.c:960:21: style: Variable 'block' can be declared as pointer to const [constVariablePointer]
+    block_header_t *block = block_from_payload(ptr);
+                    ^
+core/memory/allocator.c:1373:33: style: Variable 'node_block' can be declared as pointer to const [constVariablePointer]
+                block_header_t *node_block = block_from_node(node);
+                                ^
+core/soc/kyx1/kyx1_hal.c:73:14: style: struct member 'tosa_header_t::version' is never used. [unusedStructMember]
+    uint32_t version;
+             ^
+core/soc/kyx1/kyx1_hal.c:79:14: style: struct member 'tosa_header_t::reserved' is never used. [unusedStructMember]
+    uint32_t reserved;
+             ^
+core/soc/kyx1/kyx1_hal.c:83:14: style: struct member 'tosa_file_entry_t::name' is never used. [unusedStructMember]
+    char     name[48];
+             ^
+core/soc/kyx1/kyx1_hal.c:86:14: style: struct member 'tosa_file_entry_t::reserved' is never used. [unusedStructMember]
+    uint8_t  reserved[8];
+             ^
+nofile:0:0: information: Active checkers: 114/592 (use --checkers-report=<filename> to see details) [checkersReport]
+

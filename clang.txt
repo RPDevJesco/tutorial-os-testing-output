@@ -1,0 +1,8 @@
+core/kernel/main.c:165:42: error: call to undeclared function 'strlen'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  165 |                                (uint32_t)strlen(msg));
+      |                                          ^
+core/kernel/main.c:165:42: note: did you mean 'strnlen'?
+core/common/string.h:171:8: note: 'strnlen' declared here
+  171 | size_t strnlen(const char *s, size_t max_len);
+      |        ^
+1 error generated.

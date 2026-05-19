@@ -1,0 +1,447 @@
+sys: 0x200
+try sd...
+bm:3
+j...
+
+U-Boot SPL 2022.10spacemit (Mar 05 2025 - 10:15:29 +0800)
+[   0.199] DDR type LPDDR4X
+[   0.199] set ddr tx odt to 80ohm!
+[   0.211] lpddr4_silicon_init consume 12ms
+[   0.212] Change DDR data rate to 2400MT/s
+[   0.427] ## Checking hash(es) for config conf_2 ... OK
+## Checking hash(es) for Image uboot ... crc32+ OK
+## Checking hash(es) for Image fdt_2 ... crc32+ OK
+## Checking hash(es) for config config_1 ... OK
+## Checking hash(es) for Image opensbi ... crc32+ OK
+[   0.520] 
+
+U-Boot 2022.10spacemit (Mar 05 2025 - 10:15:29 +0800)
+
+[   0.524] CPU:   rv64imafdcv
+[   0.526] Model: spacemit k1-x deb1 board
+DRAM:  [   0.531] DDR size = 4096 MB
+[   0.534] DDR size = 4096 MB
+[   0.536] DDR size = 4096 MB
+[   0.539] 4 GiB
+[RESET]probe start 
+[   0.611] [RESET]probe finish 
+[   0.623] DCDC_REG1@dcdc1: ; enabling
+[   0.625] DCDC_REG3@dcdc3: ; enabling
+[   0.631] LDO_REG1@ldo1: ; enabling
+[   0.632] SWITCH_REG1@switch1: ; enabling
+[   0.635] SWITCH_REG2@pwr-event: ; enabling
+[   0.639] SWITCH_REG3@pwr-int: ; enabling
+[   0.643] SWITCH_REG4@rtc-ctrl: ; enabling
+[   0.647] SWITCH_REG5@rtc-event: ; enabling
+[   0.651] SWITCH_REG6@rtc-irq: ; enabling
+[   0.655] SWITCH_REG7@power-down: ; enabling
+[   0.659] SWITCH_REG8@reboot-flag: ; enabling
+[   0.668] DDR size = 4096 MB
+[   0.670] Core:  409 devices, 29 uclasses, devicetree: board
+[   0.683] WDT:   Started PMIC_WDT with servicing (60s timeout)
+[   0.688] WDT:   Started watchdog@D4080000 with servicing (60s timeout)
+MMC:   [   0.701] sdh@d4280000: probe done.
+[   0.705] sdh@d4281000: probe done.
+[   0.705] sdh@d4280000: 0, sdh@d4281000: 2
+[   0.709] Loading Environment from MMC... sdh@d4280000: 74 clk wait timeout(100)
+[   0.908] *** Warning - bad CRC, using default environment
+
+[   0.924] pcie_dw_k1x pcie@ca400000: has no power on gpio.
+[   0.926] pcie_dw_k1x pcie@ca400000: has no power-on-status flag, use default.
+[   0.934] Now init Rterm...
+[   0.936] pcie prot id = 1, porta_init_done = 0
+[   0.940] Now waiting portA resister tuning done...
+[   0.945] porta redonly_reg2: 00005d47
+[   0.949] pcie_rcal = 0x00005d47
+[   0.952] pcie port id = 1, lane num = 2
+[   0.955] Now int init_puphy...
+[   0.958] waiting pll lock...
+[   0.961] Now finish init_puphy....
+[   0.964] pcie_dw_k1x pcie@ca400000: Unable to get phy0pcie_dw_k1x pcie@ca400000: Unable to get phy1PCIE-0: Link down
+[   2.118] Error (-2): cannot determine file size
+[   2.119] initialize_console_log_buffer
+[   2.123] Have allocated memory for console log buffer
+In:    [   2.129] serial
+Out:   [   2.131] serial
+Err:   [   2.133] serial
+[   2.136] Default to 100kHz
+[   2.253] valid ethaddr: c0:74:2b:fa:50:b6
+[   2.254] TLV item: product_name = x1_orangepi-rv2
+[   2.269] Found device 'hdmi@c0400500', disp_uc_priv=0000000076ebe860
+[   2.280] hdmi_phy_wait_for_hpd() hdmi get hpd signal 
+[   2.282] fb=7f700000, size=1920 1080
+[   2.292] All buttons probed successfully
+[   2.294] Read PMIC reg ab value f0
+[   2.296] Failed to get fastboot key config: -19
+[   2.383] 164 bytes read in 9 ms (17.6 KiB/s)
+## Info: input data size = 16585 = 0x40C9
+[   2.388] load env_k1-x.txt from bootfs successful
+Net:   [   2.395] RGMII interface
+[   2.396] eth0: ethernet@cac80000
+Autoboot in 0 seconds
+[   5.885] 52824960 bytes read in 3463 ms (14.5 MiB/s)
+356728 bytes read in 37 ms (9.2 MiB/s)
+## Flattened Device Tree blob at 76ea9070
+[   5.940]    Booting using the fdt blob at 0x76ea9070
+[   5.945]    Loading Device Tree to 0000000076e99000, end 0000000076ea6ccf ... OK
+
+Starting kernel ...
+
+T234[EI]Y
+[assets] FOUND: gltf=00028D08 bin=0091639C files=00000046
+[memory] DRAM banks from DTB:
+[memory]   bank: 0x0000000000000000 .. 0x0000000080000000 (2 GiB) "DRAM bank"
+[memory]   bank: 0x0000000100000000 .. 0x0000000180000000 (2 GiB) "DRAM bank"
+[memory] Reservations:
+[memory]   pinned: 0x0000000078000000 .. 0x0000000080000000 (128 MiB) "framebuffer@78000000"
+[memory]   pinned: 0x0000000000000000 .. 0x0000000000080000 (512 KiB) "mmode_resv0@0"
+[memory]   kernel image: 0x0000000020000000 .. 0x0000000020093000 (588 KiB) "kernel image"
+[memory]   DTB: 0x0000000076E99000 .. 0x0000000076EA2000 (36 KiB) "DTB"
+[memory]   assets: 0x0000000040000000 .. 0x0000000043260B77 (50 MiB) "assets blob"
+[memory] Usable regions for heap: 5 / 16
+[memory]   region 0: 0x0000000000080000 .. 0x0000000020000000 (511 MiB)
+[memory]   region 1: 0x0000000020093000 .. 0x0000000040000000 (511 MiB)
+[memory]   region 2: 0x0000000043260B77 .. 0x0000000076E99000 (828 MiB)
+[memory]   region 3: 0x0000000076EA2000 .. 0x0000000078000000 (17 MiB)
+[memory]   region 4: 0x0000000100000000 .. 0x0000000180000000 (2 GiB)
+[memory] Total RAM:    4 GiB
+[memory] Total usable: 3 GiB across 5 region(s)
+[heap] initialized with 5 region(s):
+[heap]   region 0: 0x0000000000080000 .. 0x0000000020000000 (511 MiB usable)
+[heap]   region 1: 0x0000000020093000 .. 0x0000000040000000 (511 MiB usable)
+[heap]   region 2: 0x0000000043260B78 .. 0x0000000076E99000 (828 MiB usable)
+[heap]   region 3: 0x0000000076EA2000 .. 0x0000000078000000 (17 MiB usable)
+[heap]   region 4: 0x0000000100000000 .. 0x0000000180000000 (2047 MiB usable)
+[heap] total: 3916 MiB across 5 region(s)
+[INFO]  =========================================
+[INFO]   Tutorial-OS Stress Tests
+[INFO]  =========================================
+[INFO]  ======== STRESS: string ========
+[INFO]  memset_sizes: 0..256 bytes, every fill verified...
+[INFO]  memset_sizes: passed
+[INFO]  memset_all_byte_values: 0..255 fill values...
+[INFO]  memset_all_byte_values: passed
+[INFO]  memcpy_disjoint: 0..256 bytes, src != dst...
+[INFO]  memcpy_disjoint: passed
+[INFO]  memmove_disjoint: 0..256 bytes, src != dst, no overlap...
+[INFO]  memmove_disjoint: passed
+[INFO]  memmove_overlap_dst_below: shift down, verify forward copy...
+[INFO]  memmove_overlap_dst_below: passed
+[INFO]  memmove_overlap_dst_above: shift up, verify backward copy...
+[INFO]  memmove_overlap_dst_above: passed
+[INFO]  memmove_same_pointer: dst == src, expect no-op...
+[INFO]  memmove_same_pointer: passed
+[INFO]  memcmp_basic: equal / less / greater across sizes...
+[INFO]  memcmp_basic: passed
+[INFO]  strnlen: NUL at start / middle / end / absent...
+[INFO]  strnlen: passed
+[INFO]  strscpy: fit / exact / truncate / min-dest...
+[INFO]  strscpy: passed
+[INFO]  strscat: append fit / truncate / dest-near-full...
+[INFO]  strscat: passed
+[INFO]  stress_string: 11 tests passed (150412 asserts)
+[INFO]  ======== STRESS: type_converter ========
+[INFO]  uint_to_str_basic: zero, mid, max...
+[INFO]  uint_to_str_basic: passed
+[INFO]  uint_to_str_truncation: small buffers...
+[INFO]  uint_to_str_truncation: passed
+[INFO]  int_to_str_basic: zero, positive, negative, INT32_MIN, INT32_MAX...
+[INFO]  int_to_str_basic: passed
+[INFO]  int_to_str_truncation: small buffers, sign cases...
+[INFO]  int_to_str_truncation: passed
+[INFO]  hex64_to_str_basic: zero, all-F, mid, leading-zero...
+[INFO]  hex64_to_str_basic: passed
+[INFO]  hex64_to_str_truncation: small buffers...
+[INFO]  hex64_to_str_truncation: passed
+[INFO]  hex32_to_str_basic: zero, all-F, mixed...
+[INFO]  hex32_to_str_basic: passed
+[INFO]  hex32_to_str_truncation: small buffers...
+[INFO]  hex32_to_str_truncation: passed
+[INFO]  hex16_to_str_basic: zero, all-F, mixed, leading-zero...
+[INFO]  hex16_to_str_basic: passed
+[INFO]  hex16_to_str_truncation: small buffers...
+[INFO]  hex16_to_str_truncation: passed
+[INFO]  hex8_to_str_basic: zero, 0xFF, mid, leading-zero...
+[INFO]  hex8_to_str_basic: passed
+[INFO]  hex8_to_str_truncation: 1-byte and 0-byte buffers...
+[INFO]  hex8_to_str_truncation: passed
+[INFO]  stress_type_converter: 12 tests passed (1326 asserts)
+[INFO]  ======== STRESS: allocator ========
+[INFO]  steady_reuse: 1000 alloc/free cycles at 256 bytes...
+[INFO]  steady_reuse: passed
+[INFO]  growing_reuse: alloc 64..8192 step 64...
+[INFO]  growing_reuse: passed
+[INFO]  interleaved: A=128, B=256, C=512, free B then A then C...
+[INFO]  interleaved: passed
+[INFO]  many_live_forward: 64 live, free in order...
+[INFO]  many_live_forward: passed
+[INFO]  many_live_reverse: 64 live, free in reverse...
+[INFO]  many_live_reverse: passed
+[INFO]  stress_allocator: passed
+[INFO]  ======== STRESS: handle ========
+[INFO]  resolve_wrong_type: BUFFER handle, resolve as MMIO_REGION...
+[INFO]  resolve_wrong_type: passed
+[INFO]  resolve_skip_type_check: TOS_HTYPE_INVALID as expected...
+[INFO]  resolve_skip_type_check: passed
+[INFO]  invalid_handle: TOS_HANDLE_INVALID at every entry...
+[INFO]  invalid_handle: passed
+[INFO]  out_of_range_index: synthetic handle with idx > table size...
+[INFO]  out_of_range_index: passed
+[INFO]  synthetic_stale_handle: synthesize a stale generation...
+[INFO]  synthetic_stale_handle: passed
+[INFO]  generation_increment: alloc/free 16 cycles, observe gen change...
+[INFO]  generation_increment: passed
+[INFO]  type_query: tos_handle_type for each lifecycle state...
+[INFO]  type_query: passed
+[INFO]  resolve_null_outputs: each out-param independently NULL...
+[INFO]  resolve_null_outputs: passed
+[INFO]  stress_handle: 8 tests passed (128 asserts)
+[INFO]  ======== STRESS: ffi ========
+[INFO]  heap_alloc_free: 100 cycles at varied sizes...
+[INFO]  heap_alloc_free: passed
+[INFO]  heap_alloc_alignment: 8/16/32/64/128 byte alignment...
+[INFO]  heap_alloc_alignment: passed
+[INFO]  heap_realloc_growth: 16 -> 16384 doubling...
+[INFO]  heap_realloc_growth: passed
+[INFO]  heap_realloc_shrink: 8192 -> 64 halving...
+[INFO]  heap_realloc_shrink: passed
+[INFO]  buf_alloc_free: 50 alloc/free cycles...
+[INFO]  buf_alloc_free: passed
+[INFO]  buf_size_consistency: size agreement across map/size...
+[INFO]  buf_size_consistency: passed
+[INFO]  buf_many_live: 32 buffers live, verify uniqueness...
+[INFO]  buf_many_live: passed
+[INFO]  buf_stale_handle: free, then verify stale errors...
+[INFO]  buf_stale_handle: passed
+[INFO]  handle_exhaustion: allocate until full, recover...
+[INFO]    exhausted at 256 allocations
+[INFO]  handle_exhaustion: passed
+[INFO]  heap_stats_shape: invariants and NULL tolerance...
+[INFO]    total=4106761312 used=0 free=4106761312
+[INFO]  heap_stats_shape: passed
+[INFO]  heap_stats_responds_to_alloc: alloc/free should move stats...
+[INFO]  heap_stats_responds_to_alloc: passed
+[INFO]  heap_stats_round_trip: 200 cycles, verify no drift...
+[INFO]  heap_stats_round_trip: passed
+[INFO]  stress_ffi: 12 tests passed (64570 asserts)
+[INFO]  ======== STRESS: ffi_extended ========
+[INFO]  lifetime_lifo: alloc A,B,C ??? free C,B,A...
+[INFO]  lifetime_lifo: passed
+[INFO]  lifetime_fifo: alloc A,B,C ??? free A,B,C...
+[INFO]  lifetime_fifo: passed
+[INFO]  lifetime_mixed_order: alloc A,B,C,D ??? free B,D,A,C...
+[INFO]  lifetime_mixed_order: passed
+[INFO]  lifetime_interleaved: alloc/free interleaved sequence...
+[INFO]  lifetime_interleaved: passed
+[INFO]  realloc_random_walk: 200 random grows/shrinks...
+[INFO]  realloc_random_walk: passed
+[INFO]  realloc_concurrent_grow: 4 buffers parallel doubling...
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]    about to check heap
+[INFO]    check passed
+[INFO]  realloc_concurrent_grow: passed
+[INFO]  realloc_concurrent_shrink: 4 buffers parallel halving...
+[INFO]  realloc_concurrent_shrink: passed
+[INFO]  realloc_mixed_directions: 4 bufs growing+shrinking...
+[INFO]  realloc_mixed_directions: passed
+[INFO]  realloc_same_size: realloc to current size...
+[INFO]  realloc_same_size: passed
+[INFO]  adjacency_alternating: alloc N, free even, alloc gaps...
+[INFO]  adjacency_alternating: passed
+[INFO]  adjacency_sandwich: small/large/small with refill...
+[INFO]    variant 0: replace=128
+[INFO]    variant 1: replace=1024
+[INFO]    variant 2: replace=2048
+[INFO]  adjacency_sandwich: passed
+[INFO]  adjacency_coalescing: free order triggers merges...
+[INFO]  adjacency_coalescing: passed
+[INFO]  size_realistic_distribution: weighted size mix...
+[INFO]  size_realistic_distribution: passed
+[INFO]  size_pow2_boundaries: 15/16/17, 31/32/33, ...
+[INFO]  size_pow2_boundaries: passed
+[INFO]  size_alignment_combos: align x size matrix...
+[INFO]  size_alignment_combos: passed
+[INFO]  format_pattern_repeated: 100 cycles of format!() pattern...
+[INFO]  format_pattern_repeated: passed
+[INFO]  format_pattern_with_cache: format!() with cache held...
+[INFO]  format_pattern_with_cache: passed
+[INFO]  endurance_alloc_free: 10000 alloc/free cycles...
+[INFO]  endurance_alloc_free: passed
+[INFO]  endurance_rotating_live_set: 5000 swap iterations...
+[INFO]  endurance_rotating_live_set: passed
+[INFO]  adversarial_tiny_sizes: 1, 2, 3, 4 byte allocations...
+[INFO]  adversarial_tiny_sizes: passed
+[INFO]  adversarial_page_boundaries: around 4096 bytes...
+[INFO]  adversarial_page_boundaries: passed
+[INFO]  boundary_writes: write every byte, verify no bleeding...
+[INFO]  boundary_writes: passed
+[INFO]  stress_ffi_extended: 22 tests passed (351282 asserts)
+[INFO]  ======== STRESS: timer ========
+[INFO]  now_us_monotonic: 10000 reads, no backward step...
+[INFO]  now_us_monotonic: passed
+[INFO]  now_ms_monotonic: 10000 reads, no backward step...
+[INFO]  now_ms_monotonic: passed
+[INFO]  us_ms_consistency: cross-check us vs ms readings...
+[INFO]  us_ms_consistency: passed
+[INFO]  delay_lower_bound: delay_us(N) waits at least N microseconds...
+[INFO]  delay_lower_bound: passed
+[INFO]  delay_zero: delay_us(0) returns promptly...
+[INFO]  delay_zero: passed
+[INFO]  timer: 5 tests passed (20218 asserts)
+[INFO]  ======== STRESS: smp ========
+[INFO]  cpu_count_sane: cpu_count >= 1, stable across reads...
+[INFO]    reported cpu_count: 8
+[INFO]  cpu_count_sane: passed
+[INFO]  cpu_current_sane: cpu_current in [0, cpu_count), stable...
+[INFO]    boot cpu_current: 0
+[INFO]  cpu_current_sane: passed
+[INFO]  cpu_online_count_pre_secondaries: exactly 1 before secondaries start...
+[INFO]  cpu_online_count_pre_secondaries: passed
+[INFO]  online_count_within_bounds: online_count <= cpu_count...
+[INFO]  online_count_within_bounds: passed
+[INFO]  ipi_out_of_range: send_ipi rejects out-of-range cpu_id...
+[INFO]  ipi_out_of_range: passed
+[INFO]  stress_smp: 5 tests passed (411 asserts)
+[INFO]  =========================================
+[INFO]   All 81 stress tests passed (592621 asserts)
+[INFO]  =========================================
+[INFO]  Hello from Runtime
+[INFO]  Tutorial-OS Definitive Edition / Rust System
+[INFO]  PR 22 batch 2: full multi-window demo
+[INFO]  Display: 1920x1080 pitch=7680 bpp=32
+[INFO]  tos-sched: 7 workers ready
+[INFO]  smp_start_core(1) -> HAL_SUCCESS
+[INFO]  Secondary CPU 1 online
+[INFO]  Secondary CPU 2 online
+[INFO]  Worker 1 entering scheduler loop
+[INFO]  Worker 2 entering scheduler loop
+[INFO]  smp_start_core(2) -> HAL_SUCCESS
+[INFO]  smp_start_core(3) -> HAL_SUCCESS
+[INFO]  Secondary CPU 3 online
+[INFO]  smp_start_core(4) -> HAL_SUCCESS
+[INFO]  Worker 3 entering scheduler loop
+[INFO]  smp_start_core(5) -> HAL_SUCCESS
+[INFO]  Secondary CPU 5 online
+[INFO]  Secondary CPU 6 online
+[INFO]  Worker 5 entering scheduler loop
+[INFO]  Worker 6 entering scheduler loop
+[INFO]  Secondary CPU 4 online
+[INFO]  Worker 4 entering scheduler loop
+[INFO]  smp_start_core(6) -> HAL_SUCCESS
+[INFO]  smp_start_core(7) -> HAL_SUCCESS
+[INFO]  Secondary CPU 7 online
+[INFO]  Worker 7 entering scheduler loop
+[INFO]  SMP: 8/8 cores online
+[INFO]  Scheduler smoke test starting
+[INFO]  Scheduler smoke test PASSED
+[INFO]  Entering frame loop @ ~60Hz (multi-window)
+[R]01370000
+[R]01380000
+[R]01390000
+[R]01390000
+[R]01390000
+[INFO]  frame 60  uptime 52194ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 120  uptime 105310ms  cpu 38??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 180  uptime 158360ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 240  uptime 211400ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 300  uptime 264548ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 360  uptime 317678ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 420  uptime 370896ms  cpu 38??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 480  uptime 424066ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 540  uptime 477391ms  cpu 38??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 600  uptime 530566ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 660  uptime 583748ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 720  uptime 636942ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 780  uptime 690181ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 840  uptime 743426ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 900  uptime 796645ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 960  uptime 849818ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1020  uptime 903020ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1080  uptime 956287ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1140  uptime 1009410ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1200  uptime 1062517ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1260  uptime 1115656ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1320  uptime 1168818ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1380  uptime 1221923ms  cpu 39??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1440  uptime 1275099ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1500  uptime 1328230ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1560  uptime 1381341ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1620  uptime 1434489ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1680  uptime 1487628ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1740  uptime 1540852ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1800  uptime 1594004ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1860  uptime 1647213ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1920  uptime 1700462ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 1980  uptime 1753676ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2040  uptime 1806886ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2100  uptime 1860034ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2160  uptime 1913206ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2220  uptime 1966385ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2280  uptime 2019517ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2340  uptime 2072684ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2400  uptime 2125863ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2460  uptime 2179007ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2520  uptime 2232144ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2580  uptime 2285385ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2640  uptime 2338612ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2700  uptime 2391854ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2760  uptime 2445111ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2820  uptime 2498304ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2880  uptime 2551547ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 2940  uptime 2604743ms  cpu 40??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 3000  uptime 2658019ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 3060  uptime 2711249ms  cpu 41??C  wm(4 windows)  modal=false toast=false
+[INFO]  frame 3120  uptime 2764447ms  cpu 40??C  wm(4 windows)  modal=false toast=false

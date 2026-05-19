@@ -1,0 +1,475 @@
+    Checking tos-ffi-sys v0.1.0 (/src/system/crates/tos-ffi-sys)
+    Checking tos-unsafe-boundary v0.1.0 (/src/system/crates/tos-unsafe-boundary)
+    Checking tos-core v0.1.0 (/src/system/crates/tos-core)
+    Checking tos-alloc v0.1.0 (/src/system/crates/tos-alloc)
+    Checking tos-ffi v0.1.0 (/src/system/crates/tos-ffi)
+    Checking tos-math v0.1.0 (/src/system/crates/tos-math)
+    Checking tos-time v0.1.0 (/src/system/crates/tos-time)
+    Checking tos-sched v0.1.0 (/src/system/crates/tos-sched)
+    Checking tos-raster v0.1.0 (/src/system/crates/tos-raster)
+    Checking tos-physics2d v0.1.0 (/src/system/crates/tos-physics2d)
+    Checking tos-fb v0.1.0 (/src/system/crates/tos-fb)
+    Checking tos-window v0.1.0 (/src/system/crates/tos-window)
+    Checking tos-font v0.1.0 (/src/system/crates/tos-font)
+warning: casting `i32` to `u32` may lose the sign of the value
+   --> crates/tos-window/src/window.rs:226:14
+    |
+226 |             (self.bounds.w as u32, self.bounds.h as u32),
+    |              ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, use `cast_unsigned()` instead: `self.bounds.w.cast_unsigned()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_sign_loss
+    = note: requested on the command line with `-W clippy::cast-sign-loss`
+
+warning: casting `i32` to `u32` may lose the sign of the value
+   --> crates/tos-window/src/window.rs:226:36
+    |
+226 |             (self.bounds.w as u32, self.bounds.h as u32),
+    |                                    ^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, use `cast_unsigned()` instead: `self.bounds.h.cast_unsigned()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_sign_loss
+
+warning: `tos-window` (lib) generated 2 warnings
+    Checking tos-ui v0.1.0 (/src/system/crates/tos-ui)
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/progress_bar.rs:122:22
+    |
+122 |         let fill_w = ((self.last_size.w as i64 * clamped.0 as i64) >> 16) as i32;
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+    = note: requested on the command line with `-W clippy::cast-possible-truncation`
+help: ... or use `try_from` and handle the error accordingly
+    |
+122 -         let fill_w = ((self.last_size.w as i64 * clamped.0 as i64) >> 16) as i32;
+122 +         let fill_w = i32::try_from((self.last_size.w as i64 * clamped.0 as i64) >> 16);
+    |
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/gradient_bar.rs:112:22
+    |
+112 |         let fill_w = ((self.last_size.w as i64 * clamped.0 as i64) >> 16) as i32;
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+112 -         let fill_w = ((self.last_size.w as i64 * clamped.0 as i64) >> 16) as i32;
+112 +         let fill_w = i32::try_from((self.last_size.w as i64 * clamped.0 as i64) >> 16);
+    |
+
+warning: casting `usize` to `i32` may truncate the value on targets with 64-bit wide pointers
+   --> crates/tos-ui/src/widgets/mini_bars.rs:101:17
+    |
+101 |         let n = self.values.len() as i32;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+101 -         let n = self.values.len() as i32;
+101 +         let n = i32::try_from(self.values.len());
+    |
+
+warning: casting `usize` to `i32` may wrap around the value on targets with 32-bit wide pointers
+   --> crates/tos-ui/src/widgets/mini_bars.rs:101:17
+    |
+101 |         let n = self.values.len() as i32;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+    = note: requested on the command line with `-W clippy::cast-possible-wrap`
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/mini_bars.rs:154:25
+    |
+154 |             let bar_h = ((nonneg * self.last_size.h as i64) / max_v) as i32;
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+154 -             let bar_h = ((nonneg * self.last_size.h as i64) / max_v) as i32;
+154 +             let bar_h = i32::try_from((nonneg * self.last_size.h as i64) / max_v);
+    |
+
+warning: casting `usize` to `i32` may truncate the value on targets with 64-bit wide pointers
+   --> crates/tos-ui/src/widgets/mini_bars.rs:159:32
+    |
+159 |             let x = origin.x + (i as i32) * (MINI_BAR_WIDTH + MINI_BAR_GAP);
+    |                                ^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+159 -             let x = origin.x + (i as i32) * (MINI_BAR_WIDTH + MINI_BAR_GAP);
+159 +             let x = origin.x + i32::try_from(i) * (MINI_BAR_WIDTH + MINI_BAR_GAP);
+    |
+
+warning: casting `usize` to `i32` may wrap around the value on targets with 32-bit wide pointers
+   --> crates/tos-ui/src/widgets/mini_bars.rs:159:32
+    |
+159 |             let x = origin.x + (i as i32) * (MINI_BAR_WIDTH + MINI_BAR_GAP);
+    |                                ^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: called `iter().copied().collect()` on a slice to create a `Vec`. Calling `to_vec()` is both faster and more readable
+   --> crates/tos-ui/src/widgets/mini_bars.rs:205:37
+    |
+205 |         let owned: Vec<Q16> = values.iter().copied().collect();
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `.to_vec()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#iter_cloned_collect
+    = note: `#[warn(clippy::iter_cloned_collect)]` on by default
+
+warning: casting to the same type is unnecessary (`u64` -> `u64`)
+  --> crates/tos-ui/src/widgets/spinner.rs:77:14
+   |
+77 |     let us = elapsed.as_micros() as u64;
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `elapsed.as_micros()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#unnecessary_cast
+   = note: `#[warn(clippy::unnecessary_cast)]` on by default
+
+warning: casting `u64` to `i64` may wrap around the value
+  --> crates/tos-ui/src/widgets/spinner.rs:81:16
+   |
+81 |     let raw = ((cycle as i64) * (TAU.0 as i64)) / (SPINNER_REVOLUTION_US as i64);
+   |                ^^^^^^^^^^^^^^ help: if this is intentional, use `cast_signed()` instead: `cycle.cast_signed()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: casting `u64` to `i64` may wrap around the value
+  --> crates/tos-ui/src/widgets/spinner.rs:81:51
+   |
+81 |     let raw = ((cycle as i64) * (TAU.0 as i64)) / (SPINNER_REVOLUTION_US as i64);
+   |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, use `cast_signed()` instead: `SPINNER_REVOLUTION_US.cast_signed()`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: casting `i64` to `i32` may truncate the value
+  --> crates/tos-ui/src/widgets/spinner.rs:82:9
+   |
+82 |     Q16(raw as i32)
+   |         ^^^^^^^^^^
+   |
+   = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+   |
+82 -     Q16(raw as i32)
+82 +     Q16(i32::try_from(raw))
+   |
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/circular_progress.rs:161:17
+    |
+161 |                 (((clamped.0 as i64) * (TAU.0 as i64)) >> 16) as i32
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+161 -                 (((clamped.0 as i64) * (TAU.0 as i64)) >> 16) as i32
+161 +                 i32::try_from(((clamped.0 as i64) * (TAU.0 as i64)) >> 16)
+    |
+
+warning: casting `usize` to `i64` may wrap around the value on targets with 64-bit wide pointers
+   --> crates/tos-ui/src/widgets/line_chart.rs:166:17
+    |
+166 |         let n = self.values.len() as i64;
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/line_chart.rs:181:36
+    |
+181 |                 let x = origin.x + ((i as i64 * chart_w) / (n - 1)) as i32;
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+181 -                 let x = origin.x + ((i as i64 * chart_w) / (n - 1)) as i32;
+181 +                 let x = origin.x + i32::try_from((i as i64 * chart_w) / (n - 1));
+    |
+
+warning: casting `usize` to `i64` may wrap around the value on targets with 64-bit wide pointers
+   --> crates/tos-ui/src/widgets/line_chart.rs:181:38
+    |
+181 |                 let x = origin.x + ((i as i64 * chart_w) / (n - 1)) as i32;
+    |                                      ^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/line_chart.rs:189:36
+    |
+189 |                 let x = origin.x + ((i as i64 * chart_w) / (n - 1)) as i32;
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+189 -                 let x = origin.x + ((i as i64 * chart_w) / (n - 1)) as i32;
+189 +                 let x = origin.x + i32::try_from((i as i64 * chart_w) / (n - 1));
+    |
+
+warning: casting `usize` to `i64` may wrap around the value on targets with 64-bit wide pointers
+   --> crates/tos-ui/src/widgets/line_chart.rs:189:38
+    |
+189 |                 let x = origin.x + ((i as i64 * chart_w) / (n - 1)) as i32;
+    |                                      ^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/line_chart.rs:195:36
+    |
+195 |                 let y = origin.y + (chart_h - y_offset) as i32;
+    |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+195 -                 let y = origin.y + (chart_h - y_offset) as i32;
+195 +                 let y = origin.y + i32::try_from(chart_h - y_offset);
+    |
+
+warning: called `iter().copied().collect()` on a slice to create a `Vec`. Calling `to_vec()` is both faster and more readable
+   --> crates/tos-ui/src/widgets/line_chart.rs:248:37
+    |
+248 |         let owned: Vec<Q16> = values.iter().copied().collect();
+    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `.to_vec()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#iter_cloned_collect
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/slider.rs:183:21
+    |
+183 |     let ratio = Q16(ratio_raw as i32);
+    |                     ^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+183 -     let ratio = Q16(ratio_raw as i32);
+183 +     let ratio = Q16(i32::try_from(ratio_raw));
+    |
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-ui/src/widgets/slider.rs:257:28
+    |
+257 |         let thumb_offset = ((travel_w as i64 * ratio_clamped.0 as i64) >> 16) as i32;
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+257 -         let thumb_offset = ((travel_w as i64 * ratio_clamped.0 as i64) >> 16) as i32;
+257 +         let thumb_offset = i32::try_from((travel_w as i64 * ratio_clamped.0 as i64) >> 16);
+    |
+
+warning: `tos-ui` (lib) generated 22 warnings (run `cargo clippy --fix --lib -p tos-ui -- -W clippy::undocumented_unsafe_blocks -W clippy::cast_ptr_alignment -W clippy::cast_possible_truncation -W clippy::cast_sign_loss -W clippy::cast_possible_wrap -W clippy::ptr_as_ptr -W clippy::borrow_as_ptr -W clippy::implicit_saturating_add -W clippy::manual_assert -A clippy::too_many_arguments -A clippy::doc_overindented_list_items` to apply 3 suggestions)
+    Checking tos-window-manager v0.1.0 (/src/system/crates/tos-window-manager)
+warning: this `impl` can be derived
+   --> crates/tos-window-manager/src/lib.rs:478:1
+    |
+478 | / impl Default for ToastPosition
+479 | | {
+480 | |     fn default() -> ToastPosition { ToastPosition::BottomRight }
+481 | | }
+    | |_^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#derivable_impls
+    = note: `#[warn(clippy::derivable_impls)]` on by default
+help: replace the manual implementation with a derive attribute and mark the default variant
+    |
+470 + #[derive(Default)]
+471 | pub enum ToastPosition
+472 | {
+473 |     TopRight,
+474 |     TopCenter,
+475 ~     #[default]
+476 ~     BottomRight,
+    |
+
+warning: `tos-window-manager` (lib) generated 1 warning (run `cargo clippy --fix --lib -p tos-window-manager -- -W clippy::undocumented_unsafe_blocks -W clippy::cast_ptr_alignment -W clippy::cast_possible_truncation -W clippy::cast_sign_loss -W clippy::cast_possible_wrap -W clippy::ptr_as_ptr -W clippy::borrow_as_ptr -W clippy::implicit_saturating_add -W clippy::manual_assert -A clippy::too_many_arguments -A clippy::doc_overindented_list_items` to apply 1 suggestion)
+    Checking tos-kernel v0.1.0 (/src/system/crates/tos-kernel)
+warning: unused import: `Surface`
+  --> crates/tos-kernel/src/lib.rs:59:25
+   |
+59 |     Color, Point, Rect, Surface, DrawingContext, BlendMode,
+   |                         ^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `temp_label`
+   --> crates/tos-kernel/src/lib.rs:458:9
+    |
+458 |     let temp_label = match cpu_temp
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_temp_label`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `wallpaper_id` is never read
+   --> crates/tos-kernel/src/lib.rs:232:5
+    |
+226 | pub struct DemoState
+    |            --------- field in this struct
+...
+232 |     wallpaper_id:    WindowId,
+    |     ^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: it looks like you're manually copying between slices
+   --> crates/tos-kernel/src/lib.rs:163:13
+    |
+163 | /             for i in 0..self.populated
+164 | |             {
+165 | |                 out[i] = self.samples[i];
+166 | |             }
+    | |_____________^ help: try replacing the loop by: `out[..self.populated].copy_from_slice(&self.samples[..self.populated]);`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#manual_memcpy
+    = note: `#[warn(clippy::manual_memcpy)]` on by default
+
+warning: casting `u128` to `i32` may truncate the value
+   --> crates/tos-kernel/src/lib.rs:380:13
+    |
+380 |         Q16(scaled as i32)
+    |             ^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+    = note: requested on the command line with `-W clippy::cast-possible-truncation`
+help: ... or use `try_from` and handle the error accordingly
+    |
+380 -         Q16(scaled as i32)
+380 +         Q16(i32::try_from(scaled))
+    |
+
+warning: casting `u128` to `i32` may truncate the value
+   --> crates/tos-kernel/src/lib.rs:391:9
+    |
+391 |     Q16(scaled as i32)
+    |         ^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+391 -     Q16(scaled as i32)
+391 +     Q16(i32::try_from(scaled))
+    |
+
+warning: casting `usize` to `u32` may truncate the value on targets with 64-bit wide pointers
+   --> crates/tos-kernel/src/lib.rs:598:57
+    |
+598 | ...                   let i_u32 = i as u32;
+    |                                   ^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+598 -                                             let i_u32 = i as u32;
+598 +                                             let i_u32 = u32::try_from(i);
+    |
+
+warning: casting `i64` to `i32` may truncate the value
+   --> crates/tos-kernel/src/lib.rs:639:46
+    |
+639 | ...                   let volume_pct = ((volume_current.0 as i64 * 100) >> 16) as i32;
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_truncation
+help: ... or use `try_from` and handle the error accordingly
+    |
+639 -                             let volume_pct = ((volume_current.0 as i64 * 100) >> 16) as i32;
+639 +                             let volume_pct = i32::try_from((volume_current.0 as i64 * 100) >> 16);
+    |
+
+warning: casting `u32` to `i32` may wrap around the value
+   --> crates/tos-kernel/src/lib.rs:912:20
+    |
+912 |     let screen_w = display_info.width as i32;
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, use `cast_signed()` instead: `display_info.width.cast_signed()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+    = note: requested on the command line with `-W clippy::cast-possible-wrap`
+
+warning: casting `u32` to `i32` may wrap around the value
+   --> crates/tos-kernel/src/lib.rs:913:20
+    |
+913 |     let screen_h = display_info.height as i32;
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ help: if this is intentional, use `cast_signed()` instead: `display_info.height.cast_signed()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#cast_possible_wrap
+
+warning: this `if` statement can be collapsed
+    --> crates/tos-kernel/src/lib.rs:1079:9
+     |
+1079 | /         if state.dismiss_modal.take()
+1080 | |         {
+1081 | |             if let Some(modal_id) = state.modal.take()
+...    |
+1085 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#collapsible_if
+     = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+     |
+1079 ~         if state.dismiss_modal.take()
+1080 ~             && let Some(modal_id) = state.modal.take()
+1081 |             {
+1082 |                 wm.remove(modal_id);
+1083 ~             }
+     |
+
+warning: this `if` statement can be collapsed
+    --> crates/tos-kernel/src/lib.rs:1121:9
+     |
+1121 | /         if toast_expired
+1122 | |         {
+1123 | |             if let Some(t) = state.toast.take()
+...    |
+1127 | |         }
+     | |_________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#collapsible_if
+help: collapse nested if block
+     |
+1121 ~         if toast_expired
+1122 ~             && let Some(t) = state.toast.take()
+1123 |             {
+1124 |                 wm.remove(t.id);
+1125 ~             }
+     |
+
+warning: manual implementation of `.is_multiple_of()`
+    --> crates/tos-kernel/src/lib.rs:1164:12
+     |
+1164 |         if frame % LOG_EVERY_FRAMES == 0
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: replace with: `frame.is_multiple_of(LOG_EVERY_FRAMES)`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#manual_is_multiple_of
+     = note: `#[warn(clippy::manual_is_multiple_of)]` on by default
+
+warning: `tos-kernel` (lib) generated 13 warnings (run `cargo clippy --fix --lib -p tos-kernel -- -W clippy::undocumented_unsafe_blocks -W clippy::cast_ptr_alignment -W clippy::cast_possible_truncation -W clippy::cast_sign_loss -W clippy::cast_possible_wrap -W clippy::ptr_as_ptr -W clippy::borrow_as_ptr -W clippy::implicit_saturating_add -W clippy::manual_assert -A clippy::too_many_arguments -A clippy::doc_overindented_list_items` to apply 4 suggestions)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1.03s
